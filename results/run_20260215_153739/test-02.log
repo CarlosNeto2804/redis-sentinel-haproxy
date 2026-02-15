@@ -1,0 +1,25 @@
+=== TESTE 2: FAILOVER DO MASTER ===
+
+Timestamp: 2026-02-15 15:37:51
+
+1. Master antes do failover: 172.28.0.12
+
+2. Pausando master...
+redis-3
+Redis-3 pausado
+
+3. Aguardando failover (10 segundos)...
+
+4. Novo master:
+Master: 172.28.0.12
+
+5. Escrevendo chave através do HAProxy:
+OK
+Chave: test_suite_02_1771184281
+
+6. Verificando replicação nos nós ativos:
+valor_teste_02
+valor_teste_02
+Redis-3 pausado
+
+✅ TESTE 2 PASSOU

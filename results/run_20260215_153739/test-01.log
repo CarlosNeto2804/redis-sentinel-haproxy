@@ -1,0 +1,17 @@
+=== TESTE 1: VALIDAÇÃO INICIAL ===
+
+Timestamp: 2026-02-15 15:37:49
+
+1. Verificando master atual:
+Master: 172.28.0.12
+
+2. Escrevendo chave de teste:
+OK
+Chave: test_suite_01_1771184269
+
+3. Verificando replicação:
+valor_teste_01
+valor_teste_01
+valor_teste_01
+
+✅ TESTE 1 PASSOU

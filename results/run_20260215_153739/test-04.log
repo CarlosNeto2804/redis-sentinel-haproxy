@@ -1,0 +1,29 @@
+=== TESTE 4: RECUPERAÇÃO COMPLETA ===
+
+Timestamp: 2026-02-15 15:38:11
+
+1. Despausando todos os nós...
+redis-1
+redis-3
+Todos os nós despausados
+
+2. Aguardando sincronização (20 segundos)...
+
+3. Verificando roles:
+Redis-1:
+slave
+Redis-2:
+master
+Redis-3:
+slave
+
+4. Escrevendo chave final:
+OK
+Chave: test_suite_04_1771184311
+
+5. Verificando replicação em TODOS os nós:
+valor_teste_04
+valor_teste_04
+valor_teste_04
+
+✅ TESTE 4 PASSOU

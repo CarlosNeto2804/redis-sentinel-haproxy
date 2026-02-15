@@ -1,0 +1,5 @@
+results/*
+!results/run_20260215_153739/*
+
+redis/data/*
+sentinel/data/*

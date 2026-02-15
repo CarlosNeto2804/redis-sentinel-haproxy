@@ -1,0 +1,18 @@
+=== TESTE 3: DERRUBAR SEGUNDO NÓ ===
+
+Timestamp: 2026-02-15 15:38:04
+
+1. Pausando um segundo nó...
+redis-1
+Redis-1 pausado
+
+2. Aguardando HAProxy detectar (5 segundos)...
+
+3. Escrevendo chave com apenas 1 nó ativo:
+OK
+Chave: test_suite_03_1771184289
+
+4. Verificando no nó ativo:
+valor_teste_03
+
+✅ TESTE 3 PASSOU

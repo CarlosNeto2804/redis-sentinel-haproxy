@@ -1,0 +1,112 @@
+services:
+  redis-1:
+    image: redis:7.4-alpine
+    container_name: redis-1
+    command: ["redis-server", "/usr/local/etc/redis/redis.conf"]
+    volumes:
+      - ./redis/redis-master.conf:/usr/local/etc/redis/redis.conf:rw
+      - ./redis/data/redis1-data:/data
+    networks:
+      redisnet:
+        ipv4_address: 172.28.0.11
+
+  redis-2:
+    image: redis:7.4-alpine
+    container_name: redis-2
+    command: ["redis-server", "/usr/local/etc/redis/redis.conf"]
+    depends_on:
+      - redis-1
+    volumes:
+      - ./redis/redis-replica-2.conf:/usr/local/etc/redis/redis.conf:rw
+      - ./redis/data/redis2-data:/data
+    networks:
+      redisnet:
+        ipv4_address: 172.28.0.12
+
+  redis-3:
+    image: redis:7.4-alpine
+    container_name: redis-3
+    command: ["redis-server", "/usr/local/etc/redis/redis.conf"]
+    depends_on:
+      - redis-1
+    volumes:
+      - ./redis/redis-replica-3.conf:/usr/local/etc/redis/redis.conf:rw
+      - ./redis/data/redis3-data:/data
+    networks:
+      redisnet:
+        ipv4_address: 172.28.0.13
+
+  sentinel-1:
+    image: redis:7.4-alpine
+    container_name: sentinel-1
+    command: ["redis-server", "/data/sentinel.conf", "--sentinel"]
+    depends_on:
+      - redis-1
+      - redis-2
+      - redis-3
+    volumes:
+      - ./sentinel/sentinel-1.conf:/data/sentinel.conf:rw
+      - ./sentinel/data/sentinel1-data:/data
+    networks:
+      redisnet:
+        ipv4_address: 172.28.0.21
+
+  sentinel-2:
+    image: redis:7.4-alpine
+    container_name: sentinel-2
+    command: ["redis-server", "/data/sentinel.conf", "--sentinel"]
+    depends_on:
+      - sentinel-1
+    volumes:
+      - ./sentinel/sentinel-2.conf:/data/sentinel.conf:rw
+      - ./sentinel/data/sentinel2-data:/data
+    networks:
+      redisnet:
+        ipv4_address: 172.28.0.22
+
+  sentinel-3:
+    image: redis:7.4-alpine
+    container_name: sentinel-3
+    command: ["redis-server", "/data/sentinel.conf", "--sentinel"]
+    depends_on:
+      - sentinel-1
+    volumes:
+      - ./sentinel/sentinel-3.conf:/data/sentinel.conf:rw
+      - ./sentinel/sentinel3-data:/data
+    networks:
+      redisnet:
+        ipv4_address: 172.28.0.23
+
+  haproxy:
+    image: haproxy:2.9-alpine
+    container_name: haproxy
+    depends_on:
+      - redis-1
+      - redis-2
+      - redis-3
+      - sentinel-1
+      - sentinel-2
+      - sentinel-3
+    ports:
+      - "6379:6379"
+      - "8404:8404"
+    volumes:
+      - ./haproxy/haproxy.cfg:/usr/local/etc/haproxy/haproxy.cfg:ro
+    networks:
+      redisnet:
+        ipv4_address: 172.28.0.30
+
+networks:
+  redisnet:
+    driver: bridge
+    ipam:
+      config:
+        - subnet: 172.28.0.0/24
+
+volumes:
+  redis1-data:
+  redis2-data:
+  redis3-data:
+  sentinel1-data:
+  sentinel2-data:
+  sentinel3-data:
